@@ -1,0 +1,28 @@
+function [exitflag, MatrixOut, x_final, y_final] = functiontemplate(MatrixIn,x_init, y_init, extraparams)
+    arguments
+        MatrixIn
+        x_init
+        y_init
+        extraparams = 0
+    end
+
+%define the homogeneous coordinates origin shift
+Tshift = [1 0 x_init; 0 1 y_init; 0 0 1]; %from the origin to the center
+Tshiftinv = inv(Tshift); %from the center to the origin
+%define the 3x3 transformation matrix
+
+MatrixOut = MatrixIn;
+
+
+%define 3x3 transformation matrix
+rotate_amount = pi/10;
+T = [cos(rotate_amount) -sin(rotate_amount) 0; sin(rotate_amount) cos(rotate_amount) 0; 0 0 1]; 
+for i=1:20
+    PRout = Tshiftinv*PRout;
+    PRout = Trotateright*PRout;
+    PRout = Tshift*PRout;
+    plot(PRout(1,:),PRout(2,:),'k.') 
+    axis([-500 500 -500 500]) 
+    pause(speed)
+end 
+PRfinal = PR;
