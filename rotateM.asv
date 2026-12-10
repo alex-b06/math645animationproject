@@ -1,4 +1,5 @@
-function [exitflag, MatrixOut, x_final, y_final] = functiontemplate(MatrixIn,x_init, y_init, extraparams)
+% rotates by the theta value, defaul
+function [exitflag, MatrixOut, x_final, y_final] = functiontemplate(MatrixIn,x_init, y_init, theta)
     arguments
         MatrixIn
         x_init
@@ -11,8 +12,7 @@ function [exitflag, MatrixOut, x_final, y_final] = functiontemplate(MatrixIn,x_i
     Tshiftinv = inv(Tshift); %from the center to the origin
 
     %define the 3x3 transformation matrix
-    rotate_amount = pi/10;
-    T = [cos(rotate_amount) -sin(rotate_amount) 0; sin(rotate_amount) cos(rotate_amount) 0; 0 0 1]; 
+    T = [cos(theta) -sin(theta) 0; sin(theta) cos(theta) 0; 0 0 1]; 
 
     %apply the transformation
     MatrixOut = Tshiftinv * MatrixIn; %shift to origin

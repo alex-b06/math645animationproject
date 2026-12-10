@@ -1,9 +1,10 @@
-function [exitflag, MatrixOut, x_final, y_final] = functiontemplate(MatrixIn,x_init, y_init, theta)
+% rotates by the theta value
+function [exitflag, MatrixOut, x_final, y_final] = rotateM(MatrixIn,x_init, y_init, theta)
     arguments
         MatrixIn
         x_init
         y_init
-        extraparams = 0
+        theta = 0
     end
 
     %define the homogeneous coordinates origin shift
@@ -18,6 +19,7 @@ function [exitflag, MatrixOut, x_final, y_final] = functiontemplate(MatrixIn,x_i
     MatrixOut = T * MatrixOut; %apply transformation
     MatrixOut = Tshift * MatrixOut; %shift back
 
+    %update output parameters
     x_final = x_init + T(1,3); %when moved to the origin, the center only moves by the translation at T(1,3)
     y_final = y_init + T(2,3); %when moved to the origin, the center only moves by the translation at T(2,3)
     exitflag = 0;
