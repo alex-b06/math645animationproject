@@ -1,5 +1,4 @@
 % beaver chopping down tree, and then walking to the left
-addpath('ABpart1code\');
 clear
 
 
@@ -73,7 +72,7 @@ function draw_scene(Cbeaver, Ctree)
     plot(Ctree(1,:), Ctree(2,:), 'k.'); hold on
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; axis([0 700 0 650])
-    text(10, 630, 'Devaja', 'FontSize', 14);
+    text(10, 30, 'Devaja', 'FontSize', 14);
     drawnow; pause(0.05)
 end
 
@@ -93,7 +92,7 @@ for k = 1:57
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; 
     axis([0 700 0 650])
-    text(10, 630, 'Devaja', 'FontSize', 14);
+    text(10, 30, 'Devaja', 'FontSize', 14);
     drawnow
     pause(0.05)
 end
@@ -131,7 +130,7 @@ for k = 1:3
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; 
     axis([0 700 0 650])
-    text(10, 630, 'Devaja', 'FontSize', 14);
+    text(10, 30, 'Devaja', 'FontSize', 14);
     drawnow
     pause(0.05)
 end
@@ -160,7 +159,7 @@ for k = 1:2
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; 
     axis([0 700 0 650])
-    text(10, 630, 'Devaja', 'FontSize', 14);
+    text(10, 30, 'Devaja', 'FontSize', 14);
     drawnow
     pause(0.05)
 end

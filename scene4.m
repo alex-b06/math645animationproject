@@ -1,4 +1,3 @@
-addpath('ABpart1code\');
 clear
 
 beaver1 = imread('images/beaver.jpeg'); % load beaver
@@ -6,7 +5,7 @@ Coutbeaver1 = Jpeg2pointsConverterNoPause(beaver1,250); % holds points
 Cbeaver1 = [Coutbeaver1; ones(1, size(Coutbeaver1,2))]; % beaver coords
 
 
-beaver2 = imread('images/beaver.jpeg'); % load beaver
+beaver2 = imread('images/part3_evilbeaver.jpg'); % load beaver
 Coutbeaver2 = Jpeg2pointsConverterNoPause(beaver2,250); % holds points
 Cbeaver2 = [Coutbeaver2; ones(1, size(Coutbeaver2,2))]; % beaver coords
 
@@ -16,7 +15,7 @@ Coutbeaver3 = Jpeg2pointsConverterNoPause(beaver3,250); % holds points
 Cbeaver3 = [Coutbeaver3; ones(1, size(Coutbeaver3,2))]; % beaver coords
 
 
-beaver4 = imread('images/beaver.jpeg'); % load beaver
+beaver4 = imread('images/part3_evilbeaver.jpg'); % load beaver
 Coutbeaver4 = Jpeg2pointsConverterNoPause(beaver4,250); % holds points
 Cbeaver4 = [Coutbeaver4; ones(1, size(Coutbeaver4,2))]; % beaver coords
 
@@ -80,8 +79,8 @@ yc1 = mean(Cbeaver1(2,:));
 xc2 = mean(Cbeaver2(1,:));
 yc2 = mean(Cbeaver2(2,:));
 
-[~, Cbeaver2, xc2, yc2] = translateM(Cbeaver2, xc2, yc2, 250 - 642.45, 400 - 872.43);
-[~, Cbeaver2, xc2, yc2] = scaleM(Cbeaver2, xc2, yc2, 0.15, 0.15);
+[~, Cbeaver2, xc2, yc2] = translateM(Cbeaver2, xc2, yc2, 250 - xc2, 400 - yc2);
+[~, Cbeaver2, xc2, yc2] = scaleM(Cbeaver2, xc2, yc2, 0.18, 0.18);
 
 
 % beaver that bounces 
@@ -96,8 +95,8 @@ yc3 = mean(Cbeaver3(2,:));
 xc4 = mean(Cbeaver4(1,:));
 yc4 = mean(Cbeaver4(2,:));
 
-[~, Cbeaver4, xc4, yc4] = translateM(Cbeaver4, xc4, yc4, 150 - 642.45, 200 - 872.43);
-[~, Cbeaver4, xc4, yc4] = scaleM(Cbeaver4, xc4, yc4, 0.15, 0.15);
+[~, Cbeaver4, xc4, yc4] = translateM(Cbeaver4, xc4, yc4, 150 - xc4, 200 - yc4);
+[~, Cbeaver4, xc4, yc4] = scaleM(Cbeaver4, xc4, yc4, 0.18, 0.18);
 
 
 % bass
@@ -152,6 +151,9 @@ ycpiano = mean(Cpiano(2,:));
 
 function draw_beavers(Cbeaver1, Cbeaver2, Cbeaver3, Cbeaver4, Cbass, Cbeaver5, Cbeaver6, Cbeaver7, Cpiano)
     clf
+    colors = 'rgbcmy';
+    fill([0 700 700 0], [0 0 650 650], colors(randi(6)), 'FaceAlpha', 0.3, 'EdgeColor', 'none');
+    hold on;
     plot(Cbeaver1(1,:), Cbeaver1(2,:), 'k.');
     hold on;
     plot(Cbeaver2(1,:), Cbeaver2(2,:), 'k.');
