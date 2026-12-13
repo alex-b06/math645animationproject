@@ -12,11 +12,10 @@ function plot_scene(beaver, tree)
     plot(beaver(1,:), beaver(2,:), 'k.');
     plot(tree(1,:), tree(2,:), 'k.');
     set(gca, 'YDir', 'normal');
+    axis equal;
     axis([0 700 0 650]);
+    text(10, 630, 'Mason', 'FontSize', 14);
 end
-
-
-figure
 
 %build background
 river_img = imread("images\part2_river.png");
@@ -24,7 +23,7 @@ imagesc(150, -400, flipud(river_img));
 hold on
 
 %build beaver
-beaver_img = imread("images\beaver.jpg");
+beaver_img = imread("images\beaver.jpeg");
 %image to matrix
 beaver = Jpeg2pointsConverterNoPause(beaver_img, 100);
 beaver = [beaver; ones(1, size(beaver,2))];
@@ -37,7 +36,7 @@ b_v = [0;0];
 
 
 %build tree
-tree_img = imread("images\treeCut.png");
+tree_img = imread("images\treeCut.jpeg");
 tree = Jpeg2pointsConverterNoPause(tree_img, 100);
 tree = [tree; ones(1, size(tree, 2))];
 t_v = [0;0];
@@ -67,7 +66,9 @@ d_v = [0,0];
 [~, dam, d_v(1), d_v(2)] = translateM(dam, d_v(1), d_v(2), 250, 0);
 
 
-
+plot_scene(beaver, tree);
+text(350, 600, 'Building the dam...', 'HorizontalAlignment', 'center', 'FontSize', 16, 'BackgroundColor', 'w', 'EdgeColor', 'k');
+pause(2);
 %beaver and tree move into screen from the right
 for i = 0 : 35
     [~, beaver, b_v(1), b_v(2)] = translateM(beaver, b_v(1), b_v(2), 10, 0);

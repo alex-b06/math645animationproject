@@ -27,7 +27,6 @@ CtreeWhole   = [CouttreeWhole;   ones(1, size(CouttreeWhole,2))]; % tree coords
 CtreeGnawed = [CouttreeGnawed; ones(1, size(CouttreeGnawed,2))];
 CtreeCut= [CouttreeCut; ones(1, size(CouttreeCut,2))];
 
-figure
 plot(Cbeaver(1,:),Cbeaver(2,:),'k.');
 
 hold on
@@ -67,21 +66,34 @@ yccenter = mean(CtreeCut(2,:));
 
 function draw_scene(Cbeaver, Ctree)
     clf
+    background_img = imread("images\scene1background.jpeg");
+    imagesc(-105, -390, flipud(background_img));
+    hold on
+    set(gca, 'YDir', 'normal');
     plot(Ctree(1,:), Ctree(2,:), 'k.'); hold on
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; axis([0 700 0 650])
+    text(10, 630, 'Devaja', 'FontSize', 14);
     drawnow; pause(0.05)
 end
 
+draw_scene(Cbeaver, CtreeWhole)
+text(350, 600, 'Gathering logs...', 'HorizontalAlignment', 'center', 'FontSize', 16, 'BackgroundColor', 'w', 'EdgeColor', 'k');
+pause(2)
 % beaver walking
 
 for k = 1:57
     [~, Cbeaver, xbcenter, ybcenter] = translateM(Cbeaver, xbcenter, ybcenter, 10, 0);
     clf
+    background_img = imread("images\scene1background.jpeg");
+    imagesc(-105, -390, flipud(background_img));
+    hold on
+    set(gca, 'YDir', 'normal');
     plot(CtreeWhole(1,:), CtreeWhole(2,:), 'k.'); hold on
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; 
     axis([0 700 0 650])
+    text(10, 630, 'Devaja', 'FontSize', 14);
     drawnow
     pause(0.05)
 end
@@ -111,10 +123,15 @@ end
 for k = 1:3
     [~, Cbeaver, xbcenter, ybcenter] = translateM(Cbeaver, xbcenter, ybcenter, -10, 0);
     clf
+    background_img = imread("images\scene1background.jpeg");
+    imagesc(-105, -390, flipud(background_img));
+    hold on
+    set(gca, 'YDir', 'normal');
     plot(CtreeWhole(1,:), CtreeWhole(2,:), 'k.'); hold on
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; 
     axis([0 700 0 650])
+    text(10, 630, 'Devaja', 'FontSize', 14);
     drawnow
     pause(0.05)
 end
@@ -135,10 +152,15 @@ end
 for k = 1:2
     [~, Cbeaver, xbcenter, ybcenter] = translateM(Cbeaver, xbcenter, ybcenter, 10, 0);
     clf
+    background_img = imread("images\scene1background.jpeg");
+    imagesc(-105, -390, flipud(background_img));
+    hold on
+    set(gca, 'YDir', 'normal');
     plot(CtreeCut(1,:), CtreeCut(2,:), 'k.'); hold on
     plot(Cbeaver(1,:), Cbeaver(2,:), 'k.');
     axis equal; 
     axis([0 700 0 650])
+    text(10, 630, 'Devaja', 'FontSize', 14);
     drawnow
     pause(0.05)
 end

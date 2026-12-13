@@ -136,5 +136,7 @@ function plot_scene(background, sprites) %plots the scene and all sprites
         plot(sprites{i}(1,:), sprites{i}(2,:), 'k.'); %plot sprites
     end
     set(gca, 'YDir', 'normal'); %fix axes
+    axis equal
     axis([0 700 0 650]); %fix axes
+    text(10, 630, 'Alex', 'FontSize', 14);
 end

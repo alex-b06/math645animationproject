@@ -45,7 +45,6 @@ Cpiano = [Coutpiano; ones(1, size(Coutpiano,2))]; % piano coords
 
 
 
-figure
 plot(Cbeaver1(1,:),Cbeaver1(2,:),'k.'); hold on;
 plot(Cbeaver2(1,:),Cbeaver2(2,:),'k.');
 plot(Cbeaver3(1,:),Cbeaver3(2,:),'k.');
@@ -170,9 +169,14 @@ function draw_beavers(Cbeaver1, Cbeaver2, Cbeaver3, Cbeaver4, Cbass, Cbeaver5, C
 
     axis equal; 
     axis([0 700 0 650])
+    text(10, 630, 'Devaja', 'FontSize', 14);
     drawnow; 
     pause(0.20)
 end
+
+draw_beavers(Cbeaver1, Cbeaver2, Cbeaver3, Cbeaver4, Cbass, Cbeaver5, Cbeaver6, Cbeaver7, Cpiano);
+text(350, 600, 'Beaver dance party!', 'HorizontalAlignment', 'center', 'FontSize', 16, 'BackgroundColor', 'w', 'EdgeColor', 'k');
+pause(2);
 
 [y, Fs] = audioread('linuslucy.m4a');
 sound(y, Fs);
