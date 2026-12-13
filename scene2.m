@@ -37,7 +37,7 @@ b_v = [0;0];
 
 
 %build tree
-tree_img = imread("treeCut.png");
+tree_img = imread("images\treeCut.png");
 tree = Jpeg2pointsConverterNoPause(tree_img, 100);
 tree = [tree; ones(1, size(tree, 2))];
 t_v = [0;0];
