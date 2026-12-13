@@ -1,46 +1,42 @@
-% beaver chopping down tree, and then walking to the left
+% This scene will have a beaver chopping down tree, and then walking to the left
 clear
-
 
 beaver = imread('images/beaver.jpeg'); % load beaver
 Coutbeaver = Jpeg2pointsConverterNoPause(beaver,250); % holds points
 
-treeWhole = imread('images/treeWhole.jpeg'); % load tree
-CouttreeWhole = Jpeg2pointsConverterNoPause(treeWhole,250); % holds points
+treeWhole = imread('images/treeWhole.jpeg'); % load whole tree image
+CouttreeWhole = Jpeg2pointsConverterNoPause(treeWhole,250); % holds points for whole tree
 
-treeCut = imread('images/treeCut.jpeg'); % load cut tree
-CouttreeCut = Jpeg2pointsConverterNoPause(treeCut,250); % holds points
-
-
-treeGnawed = imread('images/treeGnawed.jpeg'); % load gnawed tree
-CouttreeGnawed = Jpeg2pointsConverterNoPause(treeGnawed,250); % holds points
+treeCut = imread('images/treeCut.jpeg'); % load cut down tree image
+CouttreeCut = Jpeg2pointsConverterNoPause(treeCut,250); % holds points for cut down tree
 
 
-%close all
+treeGnawed = imread('images/treeGnawed.jpeg'); % load gnawed tree image
+CouttreeGnawed = Jpeg2pointsConverterNoPause(treeGnawed,250); % holds points for gnawed tree
+
  
 
 
 
 Cbeaver = [Coutbeaver; ones(1, size(Coutbeaver,2))]; % beaver coords
-CtreeWhole   = [CouttreeWhole;   ones(1, size(CouttreeWhole,2))]; % tree coords
-CtreeGnawed = [CouttreeGnawed; ones(1, size(CouttreeGnawed,2))];
-CtreeCut= [CouttreeCut; ones(1, size(CouttreeCut,2))];
+CtreeWhole   = [CouttreeWhole;   ones(1, size(CouttreeWhole,2))]; % whole tree coords
+CtreeGnawed = [CouttreeGnawed; ones(1, size(CouttreeGnawed,2))]; % gnawed tree coords
+CtreeCut= [CouttreeCut; ones(1, size(CouttreeCut,2))]; % cut tree coords
 
-plot(Cbeaver(1,:),Cbeaver(2,:),'k.');
+plot(Cbeaver(1,:),Cbeaver(2,:),'k.');  % plot the beaver
 
 hold on
-plot(CtreeWhole(1,:),CtreeWhole(2,:),'k.');
+plot(CtreeWhole(1,:),CtreeWhole(2,:),'k.'); % plot the tree
 
 
 axis equal
 
-axis([0 2000 0 2000]);
 
-xbcenter = mean(Cbeaver(1,:));
-ybcenter = mean(Cbeaver(2,:));
+xbcenter = mean(Cbeaver(1,:)); % mean of x points
+ybcenter = mean(Cbeaver(2,:)); % mean of y points
 
-[~, Cbeaver, xbcenter, ybcenter] = translateM(Cbeaver, xbcenter, ybcenter, -700, -min(Cbeaver(2,:)));
-[~, Cbeaver, xbcenter, ybcenter] = scaleM(Cbeaver, xbcenter, ybcenter, 0.25, 0.25);
+[~, Cbeaver, xbcenter, ybcenter] = translateM(Cbeaver, xbcenter, ybcenter, -700, -min(Cbeaver(2,:))); % puts beaver in correct spot to start the scene
+[~, Cbeaver, xbcenter, ybcenter] = scaleM(Cbeaver, xbcenter, ybcenter, 0.25, 0.25); % makes beaver smaller
 
 
 
