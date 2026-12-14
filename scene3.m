@@ -1,4 +1,4 @@
-%scene 3
+%scene 3 - Alex Blasbalg
 %two different beavers come and plant explosives on the dam
 %the explosive blows up
 %the pieces go everywhere and the dam is gone
@@ -104,7 +104,7 @@ for i = 0 : 10
     [~, dynamite, d_v(1), d_v(2)] = morphM(dynamite, explosion, d_v(1), d_v(2), i*10);
 
     if i < 3
-        current_sprites = {dam, dynamite};
+        current_sprites = {dam, dynamite}; %dam disappears after 3 loops
     else
         current_sprites = {dynamite};
     end
@@ -113,8 +113,8 @@ for i = 0 : 10
 end
 pause(1);
 
-point = [e_v(1); e_v(2); 1];
-for i = 0 : 10
+point = [e_v(1); e_v(2); 1]; %define a single point at center of explosion
+for i = 0 : 10 %morph down to single point
     [~, dynamite, d_v(1), d_v(2)] = morphM(dynamite, point, d_v(1), d_v(2), i*10);
 
     current_sprites = {dynamite};
