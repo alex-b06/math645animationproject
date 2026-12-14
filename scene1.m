@@ -1,5 +1,7 @@
-% This scene will have a beaver chopping down tree, and then walking to the left
-clear
+% Scene 1: Beaver chops down tree and drags it off to the left
+% Made by Devaja Dutta
+% In this scene, one beaver will chop down a tree. The tree will morph
+% twice and fall. Then the beaver will drag the tree offscreen
 
 beaver = imread('images/beaver.jpeg'); % load beaver
 Coutbeaver = Jpeg2pointsConverterNoPause(beaver,250); % holds points
@@ -67,7 +69,8 @@ yccenter = mean(CtreeCut(2,:));
 
 
 
-% function for drawing scene and each of it's objects
+% function for drawing scene and each of it's objects. takes in the beaver
+% and whatever tree is being drawn. 
 function draw_scene(Cbeaver, Ctree)
     clf
     % sets background
